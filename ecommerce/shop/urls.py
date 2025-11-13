@@ -23,6 +23,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.Categories.as_view(),name='categories'),
     path('products/<int:i>',views.Products.as_view(),name='products'),
+    path('productdetails/<int:i>',views.Productdetails.as_view(),name='productdetails'),
+    path('register',views.Register.as_view(),name='register'),
+    path('login',views.Userlogin.as_view(),name='login'),
+    path('logout',views.Userlogout.as_view(),name='logout'),
+    path('addcategories',views.Addcategories.as_view(),name='addcategories'),
+    path('addproducts',views.Addproducts.as_view(),name='addproducts'),
+    path('updatestock/<int:i>',views.Updatestock.as_view(),name='updatestock'),
 
 ]
 

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>PRODUCT DETAILS</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">ABOUT US</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+
+    <!-- Start About Page  -->
+    <div class="about-box-main">
+        <div class="container">
+            <div class="row">
+				<div class="col-lg-6">
+                    <div class="banner-frame"> <img class="" height="300px" width="70%" style="margin-left:100px" src="{{products.image.url}}" alt="" />
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="noo-sh-title-top">{{products.name}}</h2>
+                    <h3 class="mt-2">>Price:Rs {{products.price}}</h3>
+                    <h4>>{% if products.stock > 0 %}Currently {{products.stock}} Item Is Available{% endif %}</h4>
+                    <h4 class="noo-sh-title-top mt-3">Short Description</h4>
+                    <p>><b>{{products.description}}</b></p>
+
+                    {% if user.is_superuser == True %}
+					<a class="btn hvr-hover" href="{% url 'shop:updatestock' products.id %}">Add Stock</a>
+                    {% else %}
+
+                            {% if products.stock > 0 %}
+                                <a class="btn hvr-hover" href="{% url 'cart:addtocart' products.id %}">Add To Cart</a>
+                            {% else %}
+                                <h3>Out Of Stock </h3>
+                            {% endif %}
+
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
